@@ -5,37 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Live Schedule · 40th BSM Annual International Conference 2026</title>
 <meta name="description" content="What's on now at the 40th BSM Annual International Conference 2026 (Dec 19–20).">
-<meta name="theme-color" content="#16337a">
+<meta name="theme-color" content="#6b4e0a">
 <link rel="icon" href="assets/bsm-logo.png">
 <style>
   :root{
-    --navy:#16337a; --navy-2:#20449c; --red:#c1272d; --ink:#1b1f2a; --muted:#5d6475;
-    --line:#e3e6ee; --bg:#f5f6fa; --card:#fff; --live:#0f8a4b; --live-bg:#e8f6ee; --soon:#a76200; --soon-bg:#fff4e0;
+    --navy:#6b4e0a; --navy-2:#8a6510; --red:#9a5b00; --ink:#2a2214; --muted:#6e6350;
+    --gold:#c9a227; --gold-hi:#f3d46b; --gold-soft:#fbf3dc;
+    --line:#ece3cc; --bg:#fbf8f0; --card:#fff; --live:#0f8a4b; --live-bg:#e8f6ee; --soon:#a76200; --soon-bg:#fff4e0;
     --radius:14px;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;color:var(--ink);background:var(--bg)}
-  header{background:#fff;border-bottom:3px solid var(--navy);padding:12px 16px 10px}
+  header{background:#fff;border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#8a6510,#f3d46b,#c9a227,#f3d46b,#8a6510) 1;padding:12px 16px 10px}
+  .jubilee{max-width:760px;margin:0 auto 8px;text-align:center;font:700 clamp(9px,2.7vw,11px)/1 inherit;letter-spacing:.05em;text-transform:uppercase;color:#7a5a0c;white-space:nowrap}
+  .jubilee span{display:inline-block;padding:5px 12px;border-radius:999px;background:linear-gradient(90deg,#fbf3dc,#f6e3a1,#fbf3dc);border:1px solid #e6cf85}
   .brand{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto}
-  .brand img{height:44px;width:auto}
+  .brand img{height:44px;width:auto;max-width:48%;object-fit:contain}
   .brand h1{font-size:15px;line-height:1.25;margin:0;color:var(--navy)}
   .brand h1 small{display:block;font-weight:500;color:var(--muted);font-size:12px}
   .clock{max-width:760px;margin:8px auto 0;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
   .clock b{color:var(--ink);font-variant-numeric:tabular-nums}
   .test-flag{background:#fde8e8;color:var(--red);padding:2px 8px;border-radius:999px;font-weight:600;font-size:12px}
 
-  nav{position:sticky;top:0;z-index:5;background:var(--navy);}
+  nav{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#5c430a,#8f6b12 50%,#5c430a);}
   .tabs{display:flex;max-width:760px;margin:0 auto}
-  .tabs button{flex:1;appearance:none;border:0;background:none;color:#cdd7f2;font:600 14px/1 inherit;padding:14px 6px;cursor:pointer;border-bottom:3px solid transparent}
-  .tabs button[aria-selected="true"]{color:#fff;border-bottom-color:#fff}
+  .tabs button{flex:1;appearance:none;border:0;background:none;color:#f5e6b8;font:600 14px/1 inherit;padding:14px 6px;cursor:pointer;border-bottom:3px solid transparent}
+  .tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--gold-hi)}
 
   main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
   .search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;margin-bottom:12px}
   h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 4px 8px}
-  .banner{background:var(--navy);color:#fff;border-radius:var(--radius);padding:16px;margin-bottom:12px}
+  .banner{background:linear-gradient(135deg,#5c430a,#94700f 55%,#c9a227);color:#fff;border-radius:var(--radius);padding:16px;margin-bottom:12px}
   .banner .big{font-size:22px;font-weight:700;margin:2px 0}
-  .banner p{margin:4px 0 0;color:#d7def3}
+  .banner p{margin:4px 0 0;color:#fbeec4}
 
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:10px}
   .card.live{border-color:#b9e3cb;box-shadow:inset 4px 0 0 var(--live)}
@@ -46,7 +49,7 @@
   .title{font-weight:700;font-size:16px;margin:0}
   .hall{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--navy);margin-top:2px}
   .theme{font-size:13px;color:var(--muted);margin-top:4px}
-  .pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#eef1f8;color:var(--navy);margin-right:6px}
+  .pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--gold-soft);color:var(--navy);margin-right:6px}
   .pill.live{background:var(--live-bg);color:var(--live)}
   .pill.soon{background:var(--soon-bg);color:var(--soon)}
 
@@ -78,6 +81,7 @@
 </head>
 <body>
 <header>
+  <div class="jubilee"><span>★ Golden Jubilee · 50 Years of BSM ★</span></div>
   <div class="brand">
     <img src="assets/bsm-logo.png" alt="Bangladesh Society of Microbiologists">
     <h1>40th BSM Annual International Conference 2026
