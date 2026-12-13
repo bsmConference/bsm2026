@@ -69,7 +69,7 @@
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5C7 18 10 18.5 12 20c2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5V20"/></svg>
       <h2>Conference Abstract Book</h2>
       <p>Browse scientific abstracts and presentations.</p>
-      <span class="soon">Coming soon</span>
+      <span class="soon">Now: printable programme (PDF)</span>
     </a>
 
     <a class="tile" href="https://bsm.org.bd/apply-for-membership/" target="_blank" rel="noopener">
@@ -95,12 +95,11 @@
 </main>
 <script>
   // Set ABSTRACT_BOOK_URL once the abstract book is online; the tile becomes a live link.
-  const ABSTRACT_BOOK_URL = "";
+  const ABSTRACT_BOOK_URL = "abstract-book.pdf";
   if (ABSTRACT_BOOK_URL) {
     const a = document.getElementById('abstract');
     a.href = ABSTRACT_BOOK_URL; a.target = "_blank"; a.rel = "noopener";
     a.classList.remove('disabled'); a.removeAttribute('aria-disabled');
-    a.querySelector('.soon')?.remove();
   }
 </script>
 </body>
