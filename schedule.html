@@ -56,8 +56,6 @@
   .k-main{--k:#c9a227;--kt:#7a5a0c;--kbg:#fbf3dc}
   .k-other{--k:#b8bcc2;--kt:#5f6368;--kbg:#f0f1f3}
   .pill.kind{background:var(--kbg);color:var(--kt)}
-  .legend{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 6px}
-  .legend .pill{margin:0;border-left:4px solid var(--k);border-radius:6px}
   .card.past{opacity:.6}
   .row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
   .when{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;font-size:13px;color:var(--muted)}
@@ -177,11 +175,6 @@
     return ({'Flash talks':'k-flash','Short oral':'k-oral','Poster':'k-poster','Technical session':'k-tech',
              'Plenary':'k-main','Ceremony':'k-main','Workshop':'k-main','Round table':'k-main','Cultural':'k-main','Business':'k-main'})[k] || 'k-other';
   }
-  function legend(day){
-    const kinds = [['Technical session','k-tech'],['Flash talks','k-flash'],['Short oral','k-oral'],['Poster','k-poster'],['Plenary & ceremonies','k-main'],['Breaks & travel','k-other']];
-    const present = new Set(sessions.filter(s=>!day||s.day===day).map(s=>kindClass(s.kind)));
-    return `<div class="legend">${kinds.filter(([,c])=>present.has(c)).map(([n,c])=>`<span class="pill kind ${c}">${n}</span>`).join('')}</div>`;
-  }
   function sessionCard(s, ctx){
     const st = ctx.status || '';
     const t = ctx.t;
@@ -252,7 +245,7 @@
     const {date, min:t} = dhaka();
     const d = dayOf(date);
     const list = sessions.filter(s=>s.day===day).sort((a,b)=>a.s-b.s || a.id-b.id);
-    let h = `<div class="banner"><div class="big" style="font-size:18px">${esc(C.days[day].label)}</div><p>📍 ${esc(C.days[day].venue)}</p></div>` + legend(day);
+    let h = `<div class="banner"><div class="big" style="font-size:18px">${esc(C.days[day].label)}</div><p>📍 ${esc(C.days[day].venue)}</p></div>`;
     let lastStart = null;
     for (const s of list){
       if (s.start!==lastStart){ h += `<h2>${fmt(s.start)}</h2>`; lastStart = s.start; }
