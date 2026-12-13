@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live Schedule · 40th BSM Annual International Conference 2026</title>
+<meta name="description" content="What's on now at the 40th BSM Annual International Conference 2026 (Dec 19–20).">
+<meta name="theme-color" content="#6b4e0a">
+<link rel="icon" href="assets/bsm-emblem.png">
+<link rel="apple-touch-icon" href="assets/bsm-emblem.png">
+<style>
+  :root{
+    --navy:#6b4e0a; --navy-2:#8a6510; --red:#9a5b00; --ink:#2a2214; --muted:#6e6350;
+    --gold:#c9a227; --gold-hi:#f3d46b; --gold-soft:#fbf3dc;
+    --line:#ece3cc; --bg:#fbf8f0; --card:#fff; --live:#0f8a4b; --live-bg:#e8f6ee; --soon:#a76200; --soon-bg:#fff4e0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:#fff;border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#8a6510,#f3d46b,#c9a227,#f3d46b,#8a6510) 1;padding:12px 16px 10px}
+  .back{display:block;max-width:760px;margin:0 auto 8px;font-size:13px;font-weight:600;color:var(--navy-2);text-decoration:none}
+  .jubilee{max-width:760px;margin:0 auto 8px;text-align:center;font-weight:700;font-size:clamp(10.5px,3.1vw,13px);line-height:1;letter-spacing:.04em;text-transform:uppercase;color:#7a5a0c;white-space:nowrap}
+  .jubilee span{display:inline-block;padding:5px 12px;border-radius:999px;background:linear-gradient(90deg,#fbf3dc,#f6e3a1,#fbf3dc);border:1px solid #e6cf85}
+  .brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;max-width:760px;margin:0 auto}
+  .brand img{height:64px;width:auto;flex:none;mix-blend-mode:multiply}
+  .brand .org{display:block;font:700 12px/1.2 Arial,"Helvetica Neue",sans-serif;letter-spacing:.02em;color:#111;text-transform:uppercase;margin-bottom:3px}
+  .brand h1{font-size:15px;line-height:1.25;margin:0;color:var(--navy)}
+  .brand h1 small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+  .clock{max-width:760px;margin:10px auto 0;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .clock .now-time{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--gold-soft);border:1px solid #e6cf85;color:var(--navy)}
+  .clock .now-time b{font-size:15px}
+  .clock b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .test-flag{background:#fde8e8;color:var(--red);padding:2px 8px;border-radius:999px;font-weight:600;font-size:12px}
+
+  nav{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#5c430a,#8f6b12 50%,#5c430a);}
+  .tabs{display:flex;max-width:760px;margin:0 auto}
+  .tabs button{flex:1;appearance:none;border:0;background:none;color:#f5e6b8;font-family:inherit;font-weight:600;font-size:14px;line-height:1;padding:14px 6px;cursor:pointer;border-bottom:3px solid transparent}
+  .tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--gold-hi)}
+
+  main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
+  .search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;margin-bottom:12px}
+  h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 4px 8px}
+  .banner{background:linear-gradient(135deg,#5c430a,#94700f 55%,#c9a227);color:#fff;border-radius:var(--radius);padding:16px;margin-bottom:12px}
+  .banner .big{font-size:22px;font-weight:700;margin:2px 0}
+  .banner p{margin:4px 0 0;color:#fbeec4}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:10px}
+  .card.live{border-color:#b9e3cb;box-shadow:inset 4px 0 0 var(--live)}
+  .card.soon{box-shadow:inset 4px 0 0 #e7a43a}
+  .card.past{opacity:.6}
+  .row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .when{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;font-size:13px;color:var(--muted)}
+  .title{font-weight:700;font-size:16px;margin:0}
+  .hall{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--navy);margin-top:2px}
+  .theme{font-size:13px;color:var(--muted);margin-top:4px}
+  .pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--gold-soft);color:var(--navy);margin-right:6px}
+  .pill.live{background:var(--live-bg);color:var(--live)}
+  .pill.soon{background:var(--soon-bg);color:var(--soon)}
+
+  .current{margin-top:10px;background:var(--live-bg);border-radius:10px;padding:10px 12px}
+  .current .lbl{font-size:11px;font-weight:700;color:var(--live);text-transform:uppercase;letter-spacing:.05em}
+  .nexttalk{margin-top:8px;font-size:13px;color:var(--muted)}
+  .talk-title{font-weight:600;margin:2px 0}
+  .talk-who{font-size:13px;color:var(--muted)}
+  .code{font-weight:700;font-size:12px;letter-spacing:.03em;color:var(--red)}
+
+  details{margin-top:8px}
+  summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--navy-2);padding:4px 0;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ ";}
+  details[open] summary::before{content:"▾ ";}
+  ol.talks{list-style:none;margin:6px 0 0;padding:0}
+  ol.talks li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+  ol.talks li.now{background:var(--live-bg);border-radius:8px;padding:8px 6px;border-top-color:transparent}
+  ol.talks li.done{opacity:.55}
+  ol.talks .t{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);font-weight:600}
+  ul.people{margin:6px 0 0;padding-left:18px;font-size:13px}
+  .note{font-size:13px;color:var(--muted);margin-top:6px}
+  .empty{text-align:center;color:var(--muted);padding:24px 8px}
+  .hl{background:#fff2a8;border-radius:3px}
+  footer{max-width:760px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:var(--muted);text-align:center}
+  footer a{color:var(--navy-2)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="./">‹ Conference Portal</a>
+  <div class="jubilee"><span>★ Golden Jubilee · 50 Years of BSM ★</span></div>
+  <div class="brand">
+    <img src="assets/bsm-emblem.png" alt="Bangladesh Society of Microbiologists emblem">
+    <h1><span class="org">Bangladesh Society of Microbiologists</span>40th BSM Annual International Conference&nbsp;2026
+      <small>Golden Jubilee Celebration · Dec 19–20, 2026</small></h1>
+  </div>
+  <div class="clock"><span class="now-time">🕒 <b id="clock">--:--</b> <span>Bangladesh time</span></span><span id="testflag" class="test-flag" hidden>Preview time</span></div>
+</header>
+
+<nav><div class="tabs" role="tablist">
+  <button role="tab" data-tab="now" aria-selected="true">Now</button>
+  <button role="tab" data-tab="1" aria-selected="false">Day 1 · Sat</button>
+  <button role="tab" data-tab="2" aria-selected="false">Day 2 · Sun</button>
+</div></nav>
+
+<main>
+  <input id="q" class="search" type="search" placeholder="Search speaker, title, code (e.g. PIB-PF01), hall…" autocomplete="off">
+  <section id="view"></section>
+</main>
+
+<footer>
+  Schedule as published by BSM (version of Dec 10, 2026). Times are Bangladesh time.<br>
+  Changes may happen on the day — please follow announcements at the venue.
+</footer>
+
+<script src="schedule.js"></script>
+<script>
+(function(){
+  const C = window.CONF;
+  const view = document.getElementById('view');
+  const q = document.getElementById('q');
+  const tabs = [...document.querySelectorAll('.tabs button')];
+
+  // ---------- time (always Asia/Dhaka, UTC+6, no DST) ----------
+  const params = new URLSearchParams(location.search);
+  const override = params.get('t'); // e.g. ?t=2026-12-19T11:52
+  let overrideBase = null, overrideStartedAt = Date.now();
+  if (override && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(override)) {
+    overrideBase = Date.parse(override + ':00+06:00');
+    document.getElementById('testflag').hidden = false;
+  }
+  function nowMs(){ return overrideBase ? overrideBase + (Date.now() - overrideStartedAt) : Date.now(); }
+  function dhaka(){
+    const d = new Date(nowMs() + 6*3600e3); // shift, then read UTC fields
+    const date = d.toISOString().slice(0,10);
+    return { date, min: d.getUTCHours()*60 + d.getUTCMinutes(), ms: nowMs() };
+  }
+  const toMin = s => { const [h,m] = s.split(':').map(Number); return h*60+m; };
+  function fmt(s){ let [h,m] = s.split(':').map(Number); const ap = h>=12?'PM':'AM'; h = h%12||12; return h+':'+String(m).padStart(2,'0')+' '+ap; }
+  const fmtRange = (a,b) => fmt(a)+' – '+fmt(b);
+  function dayOf(date){ for (const k in C.days) if (C.days[k].date===date) return +k; return 0; }
+  const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  const sessions = C.sessions.map((s,i)=>({...s, id:i, s:toMin(s.start), e:toMin(s.end)}));
+  const firstStart = d => Math.min(...sessions.filter(s=>s.day===d).map(s=>s.s));
+  const lastEnd = d => Math.max(...sessions.filter(s=>s.day===d).map(s=>s.e));
+
+  // ---------- rendering helpers ----------
+  function status(s, d, t){
+    if (!d || s.day!==d) return '';
+    if (t>=s.s && t<s.e) return 'live';
+    if (s.s>t && s.s-t<=45) return 'soon';
+    if (s.e<=t) return 'past';
+    return '';
+  }
+  function currentItem(s, t){
+    if (!s.items) return null;
+    return s.items.find(it => t>=toMin(it[0]) && t<=toMin(it[1])) || null;
+  }
+  function nextItem(s, t){
+    if (!s.items) return null;
+    return s.items.find(it => toMin(it[0])>t) || null;
+  }
+  function talkHTML(it){
+    return `<div><span class="code">${esc(it[2])}</span><div class="talk-title">${esc(it[3])}</div><div class="talk-who">${esc(it[4])}</div></div>`;
+  }
+  function sessionCard(s, ctx){
+    const st = ctx.status || '';
+    const t = ctx.t;
+    let pill = st==='live' ? '<span class="pill live">● Live now</span>' : st==='soon' ? `<span class="pill soon">Starts in ${s.s-t} min</span>` : `<span class="pill">${esc(s.kind)}</span>`;
+    let h = `<article class="card ${st}">
+      <div class="row"><div>${pill}</div><div class="when">${fmtRange(s.start,s.end)}</div></div>
+      <p class="title" style="margin-top:6px">${esc(s.title)}</p>
+      ${s.hall?`<div class="hall">📍 ${esc(s.hall)}</div>`:''}
+      ${s.theme?`<div class="theme">${esc(s.theme)}</div>`:''}
+      ${s.note?`<div class="note">${esc(s.note)}</div>`:''}`;
+    if (st==='live' && s.items){
+      const cur = currentItem(s,t), nx = nextItem(s,t);
+      if (cur) h += `<div class="current"><div class="lbl">On stage · until ${fmt(cur[1])}</div>${talkHTML(cur)}</div>`;
+      if (nx) h += `<div class="nexttalk">Next at ${fmt(nx[0])}: <span class="code">${esc(nx[2])}</span> ${esc(nx[4].split(/[;,]/)[0])}</div>`;
+    }
+    if (s.items){
+      const open = ctx.open ? ' open' : '';
+      h += `<details${open}><summary>${s.items.length} ${s.items.length===1?'talk':'talks'}</summary><ol class="talks">` +
+        s.items.map(it=>{
+          let cls = '';
+          if (ctx.d===s.day){ if (t>=toMin(it[0]) && t<=toMin(it[1])) cls='now'; else if (toMin(it[1])<t) cls='done'; }
+          return `<li class="${cls}" id="talk-${esc(it[2])}"><span class="t">${fmt(it[0])}</span>${talkHTML(it)}</li>`;
+        }).join('') + `</ol></details>`;
+    }
+    if (s.people){
+      h += `<details${ctx.open?' open':''}><summary>Discussants (${s.people.length})</summary><ul class="people">${s.people.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>`;
+    }
+    return h + '</article>';
+  }
+
+  // ---------- views ----------
+  function renderNow(){
+    const {date, min:t, ms} = dhaka();
+    const d = dayOf(date);
+    let h = '';
+    const d1 = Date.parse(C.days[1].date+'T08:30:00+06:00');
+    const end2 = Date.parse(C.days[2].date+'T17:30:00+06:00');
+
+    if (ms < d1){
+      const diff = d1 - ms, days = Math.floor(diff/864e5), hrs = Math.floor(diff%864e5/36e5), mins = Math.floor(diff%36e5/6e4);
+      h += `<div class="banner"><div>The conference begins in</div><div class="big">${days?days+' d ':''}${hrs} h ${mins} min</div>
+        <p>Saturday, Dec 19 · 8:30 AM · ${esc(C.days[1].venue)}</p></div>`;
+      h += `<h2>First up on Day 1</h2>` + sessions.filter(s=>s.day===1 && s.s===firstStart(1)).map(s=>sessionCard(s,{t:0})).join('');
+    } else if (ms > end2){
+      h += `<div class="banner"><div class="big">Thank you for joining!</div><p>The 40th BSM Annual International Conference has ended. The full schedule is still available in the Day tabs.</p></div>`;
+    } else if (!d || t < firstStart(d) - 60 || t >= lastEnd(d)){
+      // between days / overnight
+      const nd = (d===1 && t>=lastEnd(1)) ? 2 : (d||2);
+      const day = C.days[nd];
+      h += `<div class="banner"><div>Nothing in session right now</div><div class="big">Next: ${esc(day.label)}</div>
+        <p>${fmt(sessions.filter(s=>s.day===nd).sort((a,b)=>a.s-b.s)[0].start)} · ${esc(day.venue)}</p></div>`;
+      h += `<h2>First up</h2>` + sessions.filter(s=>s.day===nd && s.s===firstStart(nd)).map(s=>sessionCard(s,{t:0})).join('');
+    } else {
+      const live = sessions.filter(s=>s.day===d && t>=s.s && t<s.e);
+      const soon = sessions.filter(s=>s.day===d && s.s>t && s.s-t<=60).sort((a,b)=>a.s-b.s);
+      h += `<div class="banner"><div>${esc(C.days[d].label)}</div><div class="big">${live.length ? live.length+' happening now' : 'Short break'}</div><p>${esc(C.days[d].venue)}</p></div>`;
+      if (live.length) h += `<h2>Happening now</h2>` + live.map(s=>sessionCard(s,{t,d,status:'live'})).join('');
+      if (soon.length) h += `<h2>Coming up (next hour)</h2>` + soon.map(s=>sessionCard(s,{t,d,status:'soon'})).join('');
+      if (!live.length && !soon.length){
+        const nx = sessions.filter(s=>s.day===d && s.s>t).sort((a,b)=>a.s-b.s);
+        h += nx.length ? `<h2>Later today</h2>` + nx.slice(0,3).map(s=>sessionCard(s,{t,d})).join('') : `<div class="empty">That's all for today.</div>`;
+      }
+    }
+    view.innerHTML = h;
+  }
+
+  function renderDay(day){
+    const {date, min:t} = dhaka();
+    const d = dayOf(date);
+    const list = sessions.filter(s=>s.day===day).sort((a,b)=>a.s-b.s || a.id-b.id);
+    let h = `<div class="banner"><div class="big" style="font-size:18px">${esc(C.days[day].label)}</div><p>📍 ${esc(C.days[day].venue)}</p></div>`;
+    let lastStart = null;
+    for (const s of list){
+      if (s.start!==lastStart){ h += `<h2>${fmt(s.start)}</h2>`; lastStart = s.start; }
+      h += sessionCard(s,{t,d,status:status(s,d,t)});
+    }
+    view.innerHTML = h;
+    if (d===day){
+      const el = view.querySelector('.card.live, .card.soon');
+      if (el && !renderDay.scrolled){ renderDay.scrolled = true; setTimeout(()=>el.scrollIntoView({block:'start',behavior:'smooth'}),50); }
+    }
+  }
+
+  function renderSearch(term){
+    const words = term.toLowerCase().split(/\s+/).filter(Boolean);
+    const match = txt => words.every(w => txt.toLowerCase().includes(w));
+    const mark = txt => { let out = esc(txt); for (const w of words){ out = out.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<span class="hl">$1</span>'); } return out; };
+    const results = [];
+    for (const s of sessions){
+      const sTxt = [s.title,s.hall,s.theme,s.note,s.kind].join(' ');
+      if (s.items) for (const it of s.items){ if (match(it.join(' ')+' '+sTxt)) results.push({s,it}); }
+      if (s.people) for (const p of s.people){ if (match(p+' '+sTxt)) results.push({s,it:null,p}); }
+      if (!s.items && !s.people && match(sTxt)) results.push({s,it:null});
+    }
+    if (!results.length){ view.innerHTML = `<div class="empty">No matches for “${esc(term)}”.</div>`; return; }
+    view.innerHTML = `<h2>${results.length} result${results.length>1?'s':''}</h2>` + results.slice(0,80).map(({s,it,p})=>`
+      <article class="card">
+        <div class="row"><div><span class="pill">Day ${s.day}</span><span class="when">${it?fmtRange(it[0],it[1]):fmtRange(s.start,s.end)}</span></div></div>
+        ${it?`<div style="margin-top:6px"><span class="code">${mark(it[2])}</span><div class="talk-title">${mark(it[3])}</div><div class="talk-who">${mark(it[4])}</div></div>`:''}
+        ${p?`<div class="talk-who" style="margin-top:6px">${mark(p)}</div>`:''}
+        <div class="theme" style="margin-top:6px">${it||p?'in ':''}<b>${mark(s.title)}</b>${s.hall?' · 📍 '+mark(s.hall):''}</div>
+      </article>`).join('');
+  }
+
+  // ---------- state ----------
+  let tab = 'now';
+  function render(){
+    const term = q.value.trim();
+    if (term) return renderSearch(term);
+    if (tab==='now') renderNow(); else renderDay(+tab);
+  }
+  function setTab(t){
+    tab = t; renderDay.scrolled = false;
+    tabs.forEach(b=>b.setAttribute('aria-selected', String(b.dataset.tab===t)));
+    q.value = ''; render(); window.scrollTo({top:0});
+  }
+  tabs.forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+  q.addEventListener('input', render);
+
+  function tick(){
+    const {min} = dhaka();
+    document.getElementById('clock').textContent = fmt(String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0'));
+  }
+  // Re-render each minute, but don't disturb an open search or expanded details mid-read on day tabs.
+  setInterval(()=>{ tick(); if (!q.value.trim() && tab==='now') render(); }, 30000);
+  document.addEventListener('visibilitychange', ()=>{ if (!document.hidden){ tick(); render(); } });
+
+  // Deep links: #day1 / #day2 / #now
+  const hash = location.hash.replace('#','');
+  if (hash==='day1') tab='1'; else if (hash==='day2') tab='2';
+  tabs.forEach(b=>b.setAttribute('aria-selected', String(b.dataset.tab===tab)));
+  tick(); render();
+})();
+</script>
+</body>
+</html>
