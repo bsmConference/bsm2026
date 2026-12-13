@@ -46,8 +46,18 @@
   .banner p{margin:4px 0 0;color:#fbeec4}
 
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:10px}
-  .card.live{border-color:#b9e3cb;box-shadow:inset 4px 0 0 var(--live)}
-  .card.soon{box-shadow:inset 4px 0 0 #e7a43a}
+  .card{border-left:6px solid var(--k,#d9cfb5)}
+  .card.live{border-color:#9fd8b7;border-left-color:var(--k,#d9cfb5);background:#f7fcf9;box-shadow:0 0 0 1px #9fd8b7}
+  /* programme types */
+  .k-flash{--k:#8b5cf6;--kt:#5b2fa8;--kbg:#f1eafc}
+  .k-oral{--k:#14a3a8;--kt:#0b6b70;--kbg:#e2f5f5}
+  .k-poster{--k:#e0528f;--kt:#a02a60;--kbg:#fce8f1}
+  .k-tech{--k:#3b7be0;--kt:#1d4fa3;--kbg:#e7effc}
+  .k-main{--k:#c9a227;--kt:#7a5a0c;--kbg:#fbf3dc}
+  .k-other{--k:#b8bcc2;--kt:#5f6368;--kbg:#f0f1f3}
+  .pill.kind{background:var(--kbg);color:var(--kt)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 6px}
+  .legend .pill{margin:0;border-left:4px solid var(--k);border-radius:6px}
   .card.past{opacity:.6}
   .row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
   .when{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;font-size:13px;color:var(--muted)}
@@ -163,11 +173,20 @@
   function talkHTML(it){
     return `<div><span class="code">${esc(it[2])}</span><div class="talk-title">${esc(it[3])}</div><div class="talk-who">${esc(it[4])}</div></div>`;
   }
+  function kindClass(k){
+    return ({'Flash talks':'k-flash','Short oral':'k-oral','Poster':'k-poster','Technical session':'k-tech',
+             'Plenary':'k-main','Ceremony':'k-main','Workshop':'k-main','Round table':'k-main','Cultural':'k-main','Business':'k-main'})[k] || 'k-other';
+  }
+  function legend(day){
+    const kinds = [['Technical session','k-tech'],['Flash talks','k-flash'],['Short oral','k-oral'],['Poster','k-poster'],['Plenary & ceremonies','k-main'],['Breaks & travel','k-other']];
+    const present = new Set(sessions.filter(s=>!day||s.day===day).map(s=>kindClass(s.kind)));
+    return `<div class="legend">${kinds.filter(([,c])=>present.has(c)).map(([n,c])=>`<span class="pill kind ${c}">${n}</span>`).join('')}</div>`;
+  }
   function sessionCard(s, ctx){
     const st = ctx.status || '';
     const t = ctx.t;
-    let pill = st==='live' ? '<span class="pill live">● Live now</span>' : st==='soon' ? `<span class="pill soon">Starts in ${s.s-t} min</span>` : `<span class="pill">${esc(s.kind)}</span>`;
-    let h = `<article class="card ${st}">
+    let pill = `<span class="pill kind">${esc(s.kind)}</span>` + (st==='live' ? '<span class="pill live">● Live now</span>' : st==='soon' ? `<span class="pill soon">In ${s.s-t} min</span>` : '');
+    let h = `<article class="card ${st} ${kindClass(s.kind)}">
       <div class="row"><div>${pill}</div><div class="when">${fmtRange(s.start,s.end)}</div></div>
       <p class="title" style="margin-top:6px">${esc(s.title)}</p>
       ${s.hall?`<div class="hall">📍 ${esc(s.hall)}</div>`:''}
@@ -233,7 +252,7 @@
     const {date, min:t} = dhaka();
     const d = dayOf(date);
     const list = sessions.filter(s=>s.day===day).sort((a,b)=>a.s-b.s || a.id-b.id);
-    let h = `<div class="banner"><div class="big" style="font-size:18px">${esc(C.days[day].label)}</div><p>📍 ${esc(C.days[day].venue)}</p></div>`;
+    let h = `<div class="banner"><div class="big" style="font-size:18px">${esc(C.days[day].label)}</div><p>📍 ${esc(C.days[day].venue)}</p></div>` + legend(day);
     let lastStart = null;
     for (const s of list){
       if (s.start!==lastStart){ h += `<h2>${fmt(s.start)}</h2>`; lastStart = s.start; }
@@ -259,8 +278,8 @@
     }
     if (!results.length){ view.innerHTML = `<div class="empty">No matches for “${esc(term)}”.</div>`; return; }
     view.innerHTML = `<h2>${results.length} result${results.length>1?'s':''}</h2>` + results.slice(0,80).map(({s,it,p})=>`
-      <article class="card">
-        <div class="row"><div><span class="pill">Day ${s.day}</span><span class="when">${it?fmtRange(it[0],it[1]):fmtRange(s.start,s.end)}</span></div></div>
+      <article class="card ${kindClass(s.kind)}">
+        <div class="row"><div><span class="pill">Day ${s.day}</span><span class="pill kind">${esc(s.kind)}</span><span class="when">${it?fmtRange(it[0],it[1]):fmtRange(s.start,s.end)}</span></div></div>
         ${it?`<div style="margin-top:6px"><span class="code">${mark(it[2])}</span><div class="talk-title">${mark(it[3])}</div><div class="talk-who">${mark(it[4])}</div></div>`:''}
         ${p?`<div class="talk-who" style="margin-top:6px">${mark(p)}</div>`:''}
         <div class="theme" style="margin-top:6px">${it||p?'in ':''}<b>${mark(s.title)}</b>${s.hall?' · 📍 '+mark(s.hall):''}</div>
