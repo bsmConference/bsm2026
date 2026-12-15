@@ -29,25 +29,27 @@
   h1{font-size:clamp(22px,7.2vw,38px);white-space:nowrap;line-height:1.1;letter-spacing:.01em;text-align:center;color:var(--ink);margin:18px 0 6px;font-weight:800;text-transform:uppercase}
   .lead{text-align:center;color:var(--muted);margin:0 0 18px;font-size:17px}
   .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-  .tile{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  .tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
          padding:18px 16px;text-decoration:none;color:inherit;transition:transform .12s ease, box-shadow .12s ease, border-color .12s}
   a.tile:hover, a.tile:focus-visible{border-color:#d9c58f;box-shadow:0 4px 16px rgba(107,78,10,.10);transform:translateY(-1px);outline:none}
   a.tile:active{transform:translateY(0)}
   .tile.wide{grid-column:1 / -1}
-  .socials .chips{display:flex;flex-wrap:nowrap;gap:6px;margin-top:auto;padding-top:4px}
+  .socials .chips{display:flex;flex-wrap:nowrap;justify-content:center;gap:6px;margin-top:auto;padding-top:4px}
   .socials .chips a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;flex:none;
          background:#f1eee7;border:1px solid #e6dfcf;text-decoration:none}
   .socials .chips a:hover,.socials .chips a:focus-visible{background:#fbf3dc;border-color:#e6cf85;outline:none}
   .socials .chips svg{width:19px;height:19px;flex:none}
-  .ico{width:30px;height:30px;color:var(--gold)}
+  .badge{width:52px;height:52px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+         background:linear-gradient(145deg,#fbf3dc,#f3e2a6);border:1px solid #e6cf85;color:#8a6510}
+  .badge svg{width:26px;height:26px}
   .tile h2{font-size:clamp(18px,5.2vw,22px);line-height:1.2;margin:2px 0 0;font-weight:700;color:var(--text)}
   .tile p{margin:0;color:var(--muted);font-size:15px;line-height:1.4}
-  .tile .soon{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-deep);
+  .tile .soon{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-deep);
               background:#fbf3dc;border:1px solid #e6cf85;border-radius:8px;padding:4px 9px;line-height:1.3;max-width:100%}
   .tile.disabled{cursor:default}
   .tile.disabled:hover{transform:none;box-shadow:none;border-color:var(--line)}
   .tile .ext{font-size:12px;color:var(--gold);font-weight:600;margin-top:auto}
-  @media (max-width:380px){ body{padding:10px 6px 20px} .wrap{padding:18px 10px 14px} .grid{gap:10px} .tile{padding:16px 13px} .socials .chips{gap:5px} .socials .chips a{width:31px;height:31px} .socials .chips svg{width:17px;height:17px} }
+  @media (max-width:380px){ body{padding:10px 6px 20px} .wrap{padding:18px 10px 14px} .grid{gap:10px} .tile{padding:16px 11px} .badge{width:46px;height:46px} .badge svg{width:23px;height:23px} .socials .chips{gap:5px} .socials .chips a{width:31px;height:31px} .socials .chips svg{width:17px;height:17px} }
   footer{margin-top:20px;padding-top:16px;border-top:1px solid #d8ccb0;text-align:center;color:#6e5e45;font-size:13px;letter-spacing:.05em;text-transform:uppercase;line-height:1.6}
 </style>
 </head>
@@ -65,37 +67,37 @@
 
   <nav class="grid" aria-label="Conference links">
     <a class="tile" href="schedule.html">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01" stroke-width="2.2"/></svg>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4M8 2v4M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg></span>
       <h2>Conference Schedule</h2>
       <p>Scientific sessions, speakers and timings — see what's on now</p>
     </a>
 
     <a class="tile disabled" id="abstract" aria-disabled="true">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5C7 18 10 18.5 12 20c2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5V20"/></svg>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M16 12h2M16 8h2M6 12h2M6 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
       <h2>Conference Abstract Book</h2>
       <p>Browse scientific abstracts and presentations</p>
       <span class="soon">Now: programme PDF</span>
     </a>
 
     <a class="tile" href="https://bsm.org.bd/apply-for-membership/" target="_blank" rel="noopener">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="16.5" cy="8.5" r="2.7"/><path d="M3 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M14.5 14.3c.6-.2 1.3-.3 2-.3 2.7 0 4.5 1.9 4.5 4.7"/></svg>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
       <h2>BSM Membership Form</h2>
       <p>Apply for BSM membership</p>
     </a>
 
     <a class="tile" href="https://www.bsm.org.bd" target="_blank" rel="noopener">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5S14.4 18.1 12 20.5M12 3.5C9.6 5.9 8.4 8.7 8.4 12s1.2 6.1 3.6 8.5"/></svg>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
       <h2>BSM Official Website</h2>
       <p>Discover the society and its activities</p>
     </a>
 
     <a class="tile" href="https://www.banglajol.info/index.php/BJM" target="_blank" rel="noopener">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9.5L19 7v13.5H6z"/><path d="M15.5 3.5V7H19M9 11h7M9 14h7M9 17h4.5"/></svg>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></span>
       <h2>BJM Journal</h2>
       <p>Bangladesh Journal of Microbiology</p>
     </a>
     <section class="tile socials" aria-labelledby="socials-h">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.7"/><circle cx="6.5" cy="12" r="2.7"/><circle cx="17.5" cy="18.5" r="2.7"/><path d="M8.9 10.6l6.2-3.7M8.9 13.4l6.2 3.7"/></svg>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span>
       <h2 id="socials-h">BSM Socials</h2>
       <p>Follow BSM online</p>
       <div class="chips">
