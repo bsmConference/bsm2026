@@ -391,7 +391,7 @@
         <div class="ab-authors">${supAuthors(ab.a)}</div>
         ${ab.f.length?`<ul class="ab-affs">${ab.f.map(([n,x])=>`<li>${n?`<sup>${esc(n)}</sup>`:''}${esc(x)}</li>`).join('')}</ul>`:''}
         ${ab.s.map(([l,x])=>`<p class="ab-sec">${l?`<b>${esc(l)}:</b> `:''}${esc(x)}</p>`).join('')}
-        <div class="ab-foot">From the abstract book · <a href="abstract-book.pdf#page=${ab.p}" target="_blank" rel="noopener">open page ${ab.p} of the PDF ↗</a></div>`;
+        <div class="ab-foot">From the abstract book · <a href="abstract-book.html#p=${ab.p}" target="_blank" rel="noopener">read page ${ab.p} in the abstract book ↗</a></div>`;
       if (!fromPosters) history.replaceState(null, '', '#abs=' + code);
     }).catch(() => { sheetBody.innerHTML = '<div class="loading">Could not load the abstracts. Check your connection and try again.</div>'; });
   }

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abstract Book · 40th BSM Annual International Conference 2026</title>
+<meta name="description" content="Read the BSM 2026 abstract book online (flip through the pages, search, contents) or download the PDF.">
+<meta name="theme-color" content="#6b4e0a">
+<link rel="icon" href="assets/bsm-emblem.png">
+<style>
+  :root{--ink:#1c2836; --text:#111; --muted:#6b6f76; --gold:#a8852a; --gold-deep:#6b4e0a; --gold-soft:#fbf3dc; --line:#ecdcae; --paper:#f3efe6;
+        --serif:"Times New Roman",Times,"Liberation Serif","Noto Serif",serif}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font:16px/1.4 var(--serif);color:var(--text);background:#faf8f3;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+  header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fff;border-bottom:3px solid transparent;
+         border-image:linear-gradient(90deg,#8a6510,#f3d46b,#c9a227,#f3d46b,#8a6510) 1}
+  header .back{color:var(--gold-deep);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+  header .ttl{flex:1;text-align:center;min-width:0}
+  header .ttl b{display:block;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header .ttl span{display:block;font-size:12px;color:var(--gold-deep)}
+  .dl{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;color:#fff;white-space:nowrap;
+      background:linear-gradient(135deg,#7a5a0c,#a8852a 55%,#c9a227);border-radius:10px;padding:8px 12px}
+  .dl small{font-weight:400;opacity:.9}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px 10px;background:var(--paper);border-bottom:1px solid var(--line);position:relative}
+  select,input,button{font:inherit;font-size:15px;color:var(--text)}
+  select,input{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 9px}
+  .tools select{max-width:min(320px,92vw)}
+  .search{display:flex;gap:6px;flex:1 1 220px;max-width:380px}
+  .search input{flex:1;min-width:0}
+  button{white-space:nowrap;appearance:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;cursor:pointer;color:var(--gold-deep);font-weight:700}
+  button:hover{background:var(--gold-soft)}
+  button:disabled{opacity:.4;cursor:default;background:#fff}
+  #results{position:absolute;z-index:20;top:100%;left:50%;transform:translateX(-50%);width:min(560px,96vw);max-height:55vh;overflow:auto;background:#fff;
+           border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px 0}
+  #results .hd{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;font-size:13px;color:var(--muted)}
+  #results .hd button{padding:3px 9px;font-size:13px}
+  #results a{display:block;padding:8px 12px;border-top:1px solid #f1ead6;color:var(--text);text-decoration:none;font-size:14.5px;line-height:1.35}
+  #results a:hover{background:#fdfaf1}
+  #results a b.pg{color:var(--gold-deep)}
+  #results mark{background:#fff2a8;border-radius:2px}
+  #stage{flex:1;min-height:0;overflow:auto;display:flex;padding:12px;background:radial-gradient(ellipse at center,#fbf9f4,#ece6d6)}
+  #bookwrap{margin:auto;flex:none}
+  #book{filter:drop-shadow(0 2px 2px rgba(0,0,0,.25)) drop-shadow(0 12px 14px rgba(0,0,0,.18))}
+  .page{background:#fff;overflow:hidden}
+  .page img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+  .page .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#b9b0a0;font-size:14px}
+  nav.bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}
+  nav.bar .count{min-width:120px;text-align:center;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px}
+  nav.bar .count input{width:4.2em;text-align:center;padding:5px}
+  .grp{display:flex;gap:6px}
+  .hint{font-size:12.5px;color:var(--muted);text-align:center;padding:0 10px 4px;background:#fff}
+  @media (max-width:640px){
+    header .back span{display:none}
+    header .ttl b{font-size:15px}
+    header .ttl span{display:none}
+    nav.bar button{white-space:nowrap}
+    nav.bar .count .lbl{display:none}
+    nav.bar .count input{width:3.4em}
+    .dl small{display:none}
+    .tools{gap:6px;padding:6px 8px}
+    .tools .opt{display:none}
+    nav.bar{gap:5px}
+    nav.bar button{padding:7px 9px}
+    nav.bar .count{min-width:0}
+    #stage{padding:8px 4px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="./">‹ <span>Conference </span>Portal</a>
+  <div class="ttl"><b>Abstract Book</b><span>40th BSM Annual International Conference 2026</span></div>
+  <a class="dl" href="abstract-book.pdf" download="BSM_Abstract_Book_2026.pdf">⬇ PDF <small>10.7 MB</small></a>
+</header>
+
+<div class="tools">
+  <select id="toc" aria-label="Contents">
+    <option value="">Contents…</option>
+  </select>
+  <form class="search" id="sform" role="search">
+    <input id="q" type="search" placeholder="Search the book (name, title, code…)" aria-label="Search the book" autocomplete="off">
+    <button type="submit">Search</button>
+  </form>
+  <span class="grp opt"><button id="zout" type="button" title="Zoom out">−</button><button id="zin" type="button" title="Zoom in">+</button></span>
+  <button id="full" type="button" class="opt" title="Full screen">⛶ Full screen</button>
+  <div id="results" hidden></div>
+</div>
+
+<div id="stage"><div id="bookwrap"><div id="book"></div></div></div>
+
+<nav class="bar" aria-label="Pages">
+  <button id="first" type="button" title="First page">«</button>
+  <button id="prev" type="button" title="Previous page">‹ Prev</button>
+  <span class="count"><span class="lbl">Page</span> <input id="jump" type="number" min="1" inputmode="numeric" aria-label="Page number"> / <span id="total">228</span></span>
+  <button id="next" type="button" title="Next page">Next ›</button>
+  <button id="last" type="button" title="Last page">»</button>
+  <button id="img" type="button" title="Open this page as an image (pinch to zoom)">🔍</button>
+</nav>
+
+<script src="vendor/page-flip.browser.js"></script>
+<script>
+(function(){
+  const N = 228, RATIO = 1000/1295;          // page width / height
+  const pad = n => String(n).padStart(3,'0');
+  const src = n => `book/pages/p-${pad(n)}.jpg`;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  // Contents (PDF page numbers)
+  const TOC = [
+    [1,'Cover'],[2,'Executive Committee'],[3,'Messages'],[9,'Pioneers of BSM'],[10,'Conference Organizing Committee'],
+    [14,'Program Schedule'],[26,'Plenary & Keynote Speeches'],
+    [35,'Oral Presentations'],[48,'Short Oral Presentations'],[59,'Flash Talks'],
+    [77,'Poster Presentations'],[78,'  Posters · Antimicrobial Resistance (AMS)'],[97,'  Posters · Infectious Diseases & Vaccines (IVP)'],
+    [117,'  Posters · Environmental Sustainability (MES)'],[136,'  Posters · Food & Agriculture (MFA)'],
+    [154,'  Posters · Pharmaceutical & Industrial Biotech (PIB)'],[173,'  Posters · Genomics, One Health & Cancer (MOC)'],
+    [195,'Life Member List'],[206,'Acknowledgment of Supporters'],[207,'Sponsors']
+  ];
+  $('toc').insertAdjacentHTML('beforeend', TOC.map(([p,t]) => `<option value="${p}">${esc(t.replace(/^  /,'\u2003'))} · p. ${p}</option>`).join(''));
+  $('total').textContent = N;
+
+  // Pages: images load lazily around the current page
+  const book = $('book');
+  book.innerHTML = Array.from({length:N}, (_,i) =>
+    `<div class="page" data-density="${i===0||i===N-1?'hard':'soft'}"><div class="ph">Page ${i+1}</div><img data-n="${i+1}" alt="Page ${i+1} of the abstract book" draggable="false"></div>`).join('');
+  const imgs = [...book.querySelectorAll('img')];
+  function ensure(idx){
+    for (let i = idx-2; i <= idx+5; i++){ const im = imgs[i]; if (im && !im.src){ im.src = src(i+1); im.onload = () => { const ph = im.previousElementSibling; if (ph) ph.remove(); }; } }
+  }
+
+  // Size the book to the stage (one page on narrow screens, a spread on wide ones)
+  const stage = $('stage'), wrap = $('bookwrap');
+  let zoom = 1;
+  const MINW = 330;                                   // page min width: below 2×MINW the library shows one page
+  function fit(){
+    const W = stage.clientWidth - 16, H = stage.clientHeight - 16;
+    let spread = W >= MINW*2;
+    let w = spread ? Math.min(W, H*RATIO*2) : Math.min(W, H*RATIO);
+    if (spread && w < MINW*2){ spread = false; w = Math.min(W, H*RATIO); }
+    w = Math.max(260, Math.floor(w*zoom));
+    wrap.style.width = w + 'px';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  const hashPage = () => { const m = location.hash.match(/p=(\d+)/); return m ? Math.min(N, Math.max(1, +m[1])) : 1; };
+  const start = hashPage();
+  ensure(start-1);
+  const pf = new St.PageFlip(book, {
+    width: 500, height: Math.round(500/RATIO), size: 'stretch',
+    minWidth: MINW, maxWidth: 1400, minHeight: Math.round(260/RATIO), maxHeight: 1900,
+    showCover: true, usePortrait: true, mobileScrollSupport: true, maxShadowOpacity: .35,
+    flippingTime: 650, startPage: start-1, autoSize: true, showPageCorners: true
+  });
+  pf.loadFromHTML(book.querySelectorAll('.page'));
+
+  const cur = () => pf.getCurrentPageIndex();
+  function onPage(){
+    const i = cur(); ensure(i);
+    $('jump').value = i+1;
+    $('prev').disabled = $('first').disabled = i <= 0;
+    $('next').disabled = $('last').disabled = i >= N-1;
+    history.replaceState(null, '', '#p=' + (i+1));
+    // keep the Contents menu on the current section
+    let sec = ''; for (const [p] of TOC) if (p <= i+1) sec = String(p);
+    $('toc').value = sec;
+  }
+  pf.on('flip', onPage); pf.on('changeOrientation', onPage); pf.on('init', onPage);
+  onPage();
+
+  const go = n => { n = Math.min(N, Math.max(1, n|0)); ensure(n-1); pf.turnToPage(n-1); onPage(); };
+  $('first').onclick = () => go(1);
+  $('last').onclick = () => go(N);
+  $('prev').onclick = () => pf.flipPrev();
+  $('next').onclick = () => pf.flipNext();
+  $('jump').addEventListener('change', e => go(+e.target.value));
+  $('toc').addEventListener('change', e => { if (e.target.value) go(+e.target.value); });
+  $('img').onclick = () => window.open(src(cur()+1), '_blank', 'noopener');
+  window.addEventListener('hashchange', () => { const p = hashPage(); if (p !== cur()+1) go(p); });
+  document.addEventListener('keydown', e => {
+    if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') pf.flipNext();
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') pf.flipPrev();
+    else if (e.key === 'Home') go(1); else if (e.key === 'End') go(N);
+  });
+
+  // Zoom and full screen
+  const setZoom = z => { zoom = Math.min(3, Math.max(1, z)); fit(); window.dispatchEvent(new Event('resize')); $('zout').disabled = zoom <= 1; };
+  $('zin').onclick = () => setZoom(zoom + .5);
+  $('zout').onclick = () => setZoom(zoom - .5);
+  setZoom(1);
+  $('full').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); };
+  if (!document.documentElement.requestFullscreen) $('full').hidden = true;
+
+  // Search (page text loads on first search)
+  let textP = null;
+  const loadText = () => textP = textP || new Promise((ok, fail) => { const s = document.createElement('script'); s.src = 'book/text.js?v=1'; s.onload = ok; s.onerror = () => { textP = null; fail(); }; document.head.appendChild(s); });
+  const res = $('results');
+  $('sform').addEventListener('submit', e => {
+    e.preventDefault();
+    const term = $('q').value.trim(); if (!term){ res.hidden = true; return; }
+    res.hidden = false; res.innerHTML = '<div class="hd">Searching…</div>';
+    loadText().then(() => {
+      const words = term.toLowerCase().split(/\s+/).filter(Boolean);
+      const hits = [];
+      window.BOOK_TEXT.forEach((t, i) => {
+        const low = t.toLowerCase();
+        if (!words.every(w => low.includes(w))) return;
+        const at = low.indexOf(words[0]), a = Math.max(0, at-60), b = Math.min(t.length, at+words[0].length+90);
+        let snip = (a ? '…' : '') + esc(t.slice(a, b)) + (b < t.length ? '…' : '');
+        for (const w of words) snip = snip.replace(new RegExp('(' + esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'ig'), '<mark>$1</mark>');
+        hits.push(`<a href="#p=${i+1}" data-p="${i+1}"><b class="pg">Page ${i+1}</b> · ${snip}</a>`);
+      });
+      res.innerHTML = `<div class="hd"><span>${hits.length ? hits.length + ' page' + (hits.length>1?'s':'') + ' found' : 'No pages found for “' + esc(term) + '”'}</span><button type="button" id="rclose">Close ✕</button></div>` + hits.slice(0,150).join('');
+      $('rclose').onclick = () => res.hidden = true;
+    }).catch(() => { res.innerHTML = '<div class="hd">Could not load the search text. Check your connection.</div>'; });
+  });
+  res.addEventListener('click', e => { const a = e.target.closest('a[data-p]'); if (a){ e.preventDefault(); go(+a.dataset.p); res.hidden = true; } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') res.hidden = true; });
+})();
+</script>
+</body>
+</html>
