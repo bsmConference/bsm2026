@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Upcoming Events · Bangladesh Society of Microbiologists</title>
+<meta name="description" content="Upcoming BSM events: Applied Viral Genomics, BSM Bioinformatics Workshop (29–30 January 2027, BRAC University, Dhaka).">
+<meta name="theme-color" content="#6b4e0a">
+<link rel="icon" href="assets/bsm-emblem.png">
+<style>
+  :root{--ink:#1c2836; --text:#111; --muted:#6b6f76; --gold:#a8852a; --gold-deep:#6b4e0a; --paper:#f3efe6; --card:#fff; --line:#e6dfcf;
+        --teal:#0f766e; --teal-l:#e8f5f3}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;min-height:100vh;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);
+       background:#faf8f3;display:flex;justify-content:center;padding:16px 12px 28px}
+  .wrap{width:100%;max-width:560px;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:18px 16px 18px}
+  .back{display:inline-block;color:var(--gold-deep);text-decoration:none;font-weight:600;font-size:15px;padding:4px 2px}
+  .brand{text-align:center;margin-top:6px}
+  .brand img{height:56px;width:auto;mix-blend-mode:multiply}
+  .brand .org{font:700 12px/1.25 Arial,"Helvetica Neue",sans-serif;letter-spacing:.03em;text-transform:uppercase;margin-top:6px}
+  h1{font-size:clamp(22px,7vw,32px);line-height:1.1;text-align:center;color:var(--ink);margin:14px 0 16px;font-weight:800;text-transform:uppercase}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
+  .card.past{opacity:.7}
+  .poster{display:block;background:#0b1a2b}
+  .poster img{display:block;width:100%;height:auto}
+  .body{padding:16px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--teal);
+       background:var(--teal-l);border-radius:8px;padding:4px 9px}
+  .tag.ended{color:#7a1f1f;background:#fbeaea}
+  h2{font-size:clamp(21px,6vw,26px);line-height:1.15;margin:10px 0 4px;color:var(--ink)}
+  .kicker{color:var(--teal);font-weight:600;font-size:14.5px;margin:0 0 6px}
+  .lede{color:#333;margin:0 0 12px}
+  .meta{display:grid;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+  .meta li{display:flex;gap:8px;align-items:flex-start;font-weight:600}
+  .meta svg{width:20px;height:20px;flex:none;color:var(--gold);margin-top:1px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:17px;
+       border-radius:14px;padding:13px 16px;background:linear-gradient(135deg,#7a5a0c,#a8852a 55%,#c9a227);color:#fff;
+       box-shadow:0 6px 18px rgba(107,78,10,.22)}
+  .btn svg{width:18px;height:18px}
+  .note{font-size:13.5px;color:var(--muted);text-align:center;margin:8px 0 0}
+  details{border-top:1px solid var(--line);padding:12px 0 0;margin-top:14px}
+  details+details{margin-top:12px}
+  summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:22px;line-height:1;color:var(--gold)}
+  details[open] summary::after{content:"−"}
+  ol.sessions{margin:10px 0 0;padding:0;list-style:none;counter-reset:s}
+  ol.sessions li{counter-increment:s;display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f0ebe0}
+  ol.sessions li:last-child{border-bottom:0}
+  ol.sessions li::before{content:counter(s,decimal-leading-zero);font-weight:800;color:var(--teal);min-width:24px}
+  ol.sessions b{display:block;font-size:15px}
+  ol.sessions span{color:var(--muted);font-size:14px}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+  td{padding:7px 0;border-bottom:1px solid #f0ebe0;vertical-align:top}
+  td.n{text-align:right;font-weight:700;white-space:nowrap;padding-left:10px}
+  td.n small{display:block;color:var(--teal);font-weight:700;font-size:12px}
+  tr.grp td{font-weight:700;padding-top:10px}
+  .pay{background:var(--teal-l);border-radius:12px;padding:12px;margin-top:10px}
+  .pay .num{font:800 24px/1.2 system-ui,sans-serif;color:var(--teal);letter-spacing:.02em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .copy{font:600 13px system-ui,sans-serif;border:1px solid #b9ddd7;background:#fff;color:var(--teal);border-radius:8px;padding:5px 10px;cursor:pointer}
+  .pay p{margin:6px 0 0;font-size:14px;color:#334}
+  .reqs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .reqs div{background:#faf8f3;border:1px solid var(--line);border-radius:12px;padding:10px}
+  .reqs b{display:block;font-size:20px;color:var(--teal)}
+  .reqs span{font-size:13.5px;color:var(--muted)}
+  .small{font-size:14px;color:#333;margin:10px 0 0}
+  footer{margin-top:18px;padding-top:14px;border-top:1px solid #d8ccb0;text-align:center;color:#6e5e45;font-size:13px;letter-spacing:.05em;text-transform:uppercase;line-height:1.6}
+  @media (max-width:380px){ body{padding:10px 6px 20px} .wrap{padding:14px 10px} .body{padding:14px 12px} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="./">‹ Conference Portal</a>
+  <div class="brand">
+    <img src="assets/bsm-emblem.png" alt="Bangladesh Society of Microbiologists emblem">
+    <div class="org">Bangladesh Society of Microbiologists</div>
+  </div>
+  <h1>Upcoming Events</h1>
+
+  <article class="card" data-ends="2027-01-30">
+    <a class="poster" href="events/viral-genomics-workshop-2027.jpg" target="_blank" rel="noopener" title="Open full poster">
+      <img src="events/viral-genomics-workshop-2027.jpg" alt="Poster: Applied Viral Genomics, BSM Bioinformatics Workshop, 29–30 January 2027, BRAC University, Dhaka" loading="lazy" width="1200" height="1697">
+    </a>
+    <div class="body">
+      <span class="tag">Workshop · Registration open</span>
+      <h2>Applied Viral Genomics</h2>
+      <p class="kicker">BSM Bioinformatics Workshop: Nanopore Sequence Analysis</p>
+      <p class="lede">Two-day practical bioinformatics training on viral WGS long reads, mutation analysis and phylogenetics</p>
+      <ul class="meta">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>29–30 January 2027</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>BRAC University, Dhaka</li>
+      </ul>
+      <a class="btn register" href="https://forms.gle/nS2dgsGpViEiTedb6" target="_blank" rel="noopener">Register now
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <p class="note">Pay first by bKash, then enter your transaction ID in the form</p>
+
+      <details open>
+        <summary>Registration fees (BDT)</summary>
+        <table>
+          <tr class="grp"><td>Students</td><td class="n">4,000</td></tr>
+          <tr><td>BRAC students or BSM Associate Members</td><td class="n">3,000<small>25% off</small></td></tr>
+          <tr class="grp"><td>Professionals</td><td class="n">5,000</td></tr>
+          <tr><td>BRAC professionals or BSM General Members</td><td class="n">3,750<small>25% off</small></td></tr>
+          <tr class="grp"><td>BSM Life Members</td><td class="n">30% off</td></tr>
+        </table>
+        <div class="pay">
+          <div style="font-weight:700">bKash Send Money</div>
+          <div class="num"><span id="bkash">01756955590</span><button class="copy" type="button" data-copy="01756955590">Copy</button></div>
+          <p>Add the transfer charge. Enter your transaction ID to submit the form.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Workshop sessions</summary>
+        <ol class="sessions">
+          <li><div><b>Linux Command-Line Primer for Sequencing Data</b><span>Navigate folders, manage files, count lines and search with grep</span></div></li>
+          <li><div><b>Basecalling, Demultiplexing &amp; FASTQ Merging</b><span>Convert signals to FASTQ, sort reads by barcode and combine FASTQ files</span></div></li>
+          <li><div><b>Raw Read Quality Control, Adapter Trimming &amp; Filtering</b></div></li>
+          <li><div><b>Reference Mapping, BAM Processing &amp; Alignment Visualization</b></div></li>
+          <li><div><b>Consensus FASTA Generation, Clade/Variant Calling &amp; Phylogenetics</b></div></li>
+          <li><div><b>Sequence Curation &amp; Public Repository Submission (GISAID)</b><span>Prepare and submit viral genomes</span></div></li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>Laptop requirements</summary>
+        <p class="small">Install Linux before the workshop. We recommend native Linux, but Windows Subsystem for Linux (WSL) may also work.</p>
+        <div class="reqs">
+          <div><b>8 GB RAM</b><span>recommended, 4 GB minimum</span></div>
+          <div><b>80 GB</b><span>free disk space</span></div>
+        </div>
+        <p class="small"><b>Linux setup service is available for an additional fee.</b></p>
+      </details>
+    </div>
+  </article>
+
+  <footer>Bangladesh Society of Microbiologists<br>Golden Jubilee 1976–2026</footer>
+</main>
+<script>
+  // Copy bKash number
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+    catch (e) { b.textContent = 'Copy failed'; }
+    setTimeout(() => b.textContent = 'Copy', 1800);
+  }));
+  // After an event's last day (Bangladesh time), mark it as ended and hide the register button
+  const today = new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10);
+  document.querySelectorAll('.card[data-ends]').forEach(c => {
+    if (today > c.dataset.ends) {
+      c.classList.add('past');
+      const t = c.querySelector('.tag'); t.textContent = 'Event ended'; t.classList.add('ended');
+      c.querySelectorAll('.register, .note').forEach(e => e.remove());
+    }
+  });
+</script>
+</body>
+</html>
