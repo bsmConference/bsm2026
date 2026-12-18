@@ -103,6 +103,37 @@
     .banner{padding:20px 24px} .banner .big{font-size:26px}
     .title{font-size:17px}
   }
+  /* abstracts */
+  .abs-btn{appearance:none;font:inherit;font-size:12.5px;font-weight:700;color:var(--navy);background:var(--gold-soft);border:1px solid #e6cf85;
+           border-radius:999px;padding:4px 11px;margin-top:6px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .abs-btn:hover{background:#f6e3a1}
+  .abs-btn.big{font-size:14px;padding:8px 14px;margin-top:10px}
+  body.sheet-open{overflow:hidden}
+  .sheet{position:fixed;inset:0;z-index:50;background:rgba(30,22,6,.55);display:flex;align-items:flex-end;justify-content:center}
+  .sheet-panel{background:#fff;width:100%;max-width:820px;max-height:92vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;box-shadow:0 -6px 30px rgba(0,0,0,.25)}
+  .sheet-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .sheet-head .sh-t{flex:1;font-weight:700;color:var(--navy);font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sheet-head button{appearance:none;font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer;color:var(--navy)}
+  .sheet-body{overflow:auto;padding:16px 18px 28px;-webkit-overflow-scrolling:touch}
+  .ab-code{font-weight:700;color:var(--red);letter-spacing:.03em}
+  .ab-meta{font-size:13px;color:var(--muted);margin-top:2px}
+  .ab-title{font-size:20px;line-height:1.25;margin:8px 0 10px;color:var(--ink)}
+  .ab-authors{font-size:14.5px;line-height:1.5}
+  .ab-authors sup,.ab-affs sup{font-size:10px;color:var(--navy-2);font-weight:700}
+  .ab-affs{list-style:none;margin:8px 0 0;padding:0;font-size:13px;color:var(--muted);line-height:1.45}
+  .ab-sec{margin:14px 0 0;line-height:1.6;font-size:15.5px}
+  .ab-sec b{color:var(--navy)}
+  .ab-foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px}
+  .ab-foot a{color:var(--navy-2);font-weight:700}
+  .pl-search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:6px}
+  .pl-group{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px;font-weight:700}
+  .pl-item{display:block;width:100%;text-align:left;appearance:none;font:inherit;background:none;border:0;border-top:1px solid var(--line);padding:9px 2px;cursor:pointer;color:var(--ink)}
+  .pl-item:hover{background:#fdfaf1}
+  .pl-item .t{display:block;font-weight:600;line-height:1.3}
+  .pl-item .w{display:block;font-size:13px;color:var(--muted)}
+  .loading{padding:30px;text-align:center;color:var(--muted)}
+  .sheet-head button:focus{outline:none} .sheet-head button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  @media (min-width:700px){ .ab-sec{text-align:justify;hyphens:auto} .sheet{align-items:center} .sheet-panel{border-radius:18px;max-height:88vh} .sheet-body{padding:22px 30px 32px} .ab-title{font-size:24px} }
   [hidden]{display:none!important}
 </style>
 </head>
@@ -125,9 +156,15 @@
 </div></nav>
 
 <main>
-  <input id="q" class="search" type="search" placeholder="Search speaker, title, code (e.g. PIB-PF01), hall…" autocomplete="off">
+  <input id="q" class="search" type="search" placeholder="Search speaker, author, title, code (e.g. PIB-PF01), poster…" autocomplete="off">
   <section id="view"></section>
 </main>
+<div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-panel">
+    <div class="sheet-head"><button id="sheet-back" type="button" hidden>‹ Posters</button><div class="sh-t" id="sheet-title"></div><button id="sheet-close" type="button" aria-label="Close">Close ✕</button></div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </div>
+</div>
 
 <footer>
   Schedule as published by BSM (version of Dec 10, 2026). Times are Bangladesh time.<br>
@@ -182,9 +219,12 @@
     if (!s.items) return null;
     return s.items.find(it => toMin(it[0])>t) || null;
   }
+  const isCode = c => /^[A-Z]{2,4}-[A-Z]{1,3}\d{2,3}$/.test(c||'');
+  const absBtn = c => isCode(c) ? `<button class="abs-btn" type="button" data-abs="${esc(c)}">📄 Abstract</button>` : '';
   function talkHTML(it){
-    return `<div><span class="code">${esc(it[2])}</span><div class="talk-title">${esc(it[3])}</div><div class="talk-who">${esc(it[4])}</div></div>`;
+    return `<div><span class="code">${esc(it[2])}</span><div class="talk-title">${esc(it[3])}</div><div class="talk-who">${esc(it[4])}</div>${absBtn(it[2])}</div>`;
   }
+  const posterThemes = s => s.kind==='Poster' ? [...String(s.note||'').matchAll(/\(([A-Z]{3})\)/g)].map(m=>m[1]) : [];
   function kindClass(k){
     return ({'Flash talks':'k-flash','Short oral':'k-oral','Poster':'k-poster','Technical session':'k-tech',
              'Plenary':'k-main','Ceremony':'k-main','Workshop':'k-main','Round table':'k-main','Cultural':'k-main','Business':'k-main'})[k] || 'k-other';
@@ -198,7 +238,8 @@
       <p class="title" style="margin-top:6px">${esc(s.title)}</p>
       ${s.hall?`<div class="hall">📍 ${esc(s.hall)}</div>`:''}
       ${s.theme?`<div class="theme">${esc(s.theme)}</div>`:''}
-      ${s.note?`<div class="note">${esc(s.note)}</div>`:''}`;
+      ${s.note?`<div class="note">${esc(s.note)}</div>`:''}
+      ${posterThemes(s).length?`<button class="abs-btn big" type="button" data-posters="${posterThemes(s).join(',')}" data-title="${esc(s.title)}">🖼️ Browse posters &amp; abstracts</button>`:''}`;
     if (st==='live' && s.items){
       const cur = currentItem(s,t), nx = nextItem(s,t);
       if (cur) h += `<div class="current"><div class="lbl">On stage · until ${fmt(cur[1])}</div>${talkHTML(cur)}</div>`;
@@ -281,19 +322,113 @@
     const results = [];
     for (const s of sessions){
       const sTxt = [s.title,s.hall,s.theme,s.note,s.kind].join(' ');
-      if (s.items) for (const it of s.items){ if (match(it.join(' ')+' '+sTxt)) results.push({s,it}); }
+      if (s.items) for (const it of s.items){ const ab = ABS() && ABS()[it[2]]; if (match(it.join(' ')+' '+sTxt+(ab?' '+ab.t+' '+ab.a:''))) results.push({s,it}); }
       if (s.people) for (const p of s.people){ if (match(p+' '+sTxt)) results.push({s,it:null,p}); }
       if (!s.items && !s.people && match(sTxt)) results.push({s,it:null});
     }
+    // posters (from the abstract book)
+    if (ABS()) for (const [code, ab] of Object.entries(ABS())){
+      if (!/-P\d/.test(code)) continue;
+      if (match(code+' '+ab.t+' '+ab.a)) results.push({poster:code, ab, s: posterSession(code)});
+    }
     if (!results.length){ view.innerHTML = `<div class="empty">No matches for “${esc(term)}”.</div>`; return; }
-    view.innerHTML = `<h2>${results.length} result${results.length>1?'s':''}</h2>` + results.slice(0,80).map(({s,it,p})=>`
+    view.innerHTML = `<h2>${results.length} result${results.length>1?'s':''}</h2>` + results.slice(0,80).map(({s,it,p,poster,ab})=> poster ? `
+      <article class="card k-poster">
+        <div class="row"><div>${s?`<span class="pill">Day ${s.day}</span>`:''}<span class="pill kind">Poster</span>${s?`<span class="when">${fmtRange(s.start,s.end)}</span>`:''}</div></div>
+        <div style="margin-top:6px"><span class="code">${mark(poster)}</span><div class="talk-title">${mark(ab.t)}</div><div class="talk-who">${mark(firstAuthor(ab.a))}</div>${absBtn(poster)}</div>
+        ${s?`<div class="theme" style="margin-top:6px">in <b>${esc(s.title)}</b>${s.hall?' · 📍 '+esc(s.hall):''}</div>`:''}
+      </article>` : `
       <article class="card ${kindClass(s.kind)}">
         <div class="row"><div><span class="pill">Day ${s.day}</span><span class="pill kind">${esc(s.kind)}</span><span class="when">${it?fmtRange(it[0],it[1]):fmtRange(s.start,s.end)}</span></div></div>
-        ${it?`<div style="margin-top:6px"><span class="code">${mark(it[2])}</span><div class="talk-title">${mark(it[3])}</div><div class="talk-who">${mark(it[4])}</div></div>`:''}
+        ${it?`<div style="margin-top:6px"><span class="code">${mark(it[2])}</span><div class="talk-title">${mark(it[3])}</div><div class="talk-who">${mark(it[4])}</div>${absBtn(it[2])}</div>`:''}
         ${p?`<div class="talk-who" style="margin-top:6px">${mark(p)}</div>`:''}
         <div class="theme" style="margin-top:6px">${it||p?'in ':''}<b>${mark(s.title)}</b>${s.hall?' · 📍 '+mark(s.hall):''}</div>
       </article>`).join('');
   }
+
+  // ---------- abstracts (loaded on demand from abstracts.js) ----------
+  const ABS = () => window.ABSTRACTS;
+  let absPromise = null;
+  function loadAbs(){
+    if (window.ABSTRACTS) return Promise.resolve();
+    return absPromise = absPromise || new Promise((ok, fail) => {
+      const sc = document.createElement('script'); sc.src = 'abstracts.js?v=1'; sc.onload = ok;
+      sc.onerror = () => { absPromise = null; fail(); }; document.head.appendChild(sc);
+    });
+  }
+  function posterSession(code){
+    const th = code.split('-')[0];
+    return sessions.find(s => posterThemes(s).includes(th)) || null;
+  }
+  const firstAuthor = a => { const n = String(a).split(/,| and | & /)[0].replace(/[\d*#]+$/,'').trim(); return /,| and | & /.test(a) ? n+' et al.' : n; };
+  const supAuthors = a => esc(a).replace(/([A-Za-z.)\]])((?:\d{1,2})(?:,\d{1,2})*)?([*#]+)?(?=,|\s|$|&amp;)/g, (m, ch, num, star) => ch + ((num||star) ? `<sup>${num||''}${star||''}</sup>` : ''));
+  const sheet = document.getElementById('sheet'), sheetBody = document.getElementById('sheet-body'),
+        sheetTitle = document.getElementById('sheet-title'), sheetBack = document.getElementById('sheet-back');
+  let posterCtx = null, lastFocus = null;
+  function openSheet(title){
+    if (sheet.hidden){ lastFocus = document.activeElement; }
+    sheetTitle.textContent = title; sheet.hidden = false; document.body.classList.add('sheet-open');
+    sheetBody.scrollTop = 0; document.getElementById('sheet-close').focus({preventScroll:true});
+  }
+  function closeSheet(){
+    sheet.hidden = true; document.body.classList.remove('sheet-open'); posterCtx = null;
+    if (/^#abs=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+  function showAbstract(code, fromPosters){
+    openSheet(code); sheetBack.hidden = !fromPosters;
+    sheetBody.innerHTML = '<div class="loading">Loading abstract…</div>';
+    loadAbs().then(() => {
+      const ab = ABS()[code], M = window.ABSTRACT_META || {themes:{},kinds:{}};
+      if (!ab){ sheetBody.innerHTML = `<div class="loading">The abstract for ${esc(code)} is not in the abstract book.</div>`; return; }
+      const [th, kc] = code.split('-'), kind = M.kinds[kc.replace(/\d+$/,'')] || '';
+      const sess = sessions.find(s => (s.items||[]).some(it => it[2]===code)) || posterSession(code);
+      sheetBody.innerHTML = `
+        <div><span class="ab-code">${esc(code)}</span>${kind?` · ${esc(kind)}`:''}</div>
+        <div class="ab-meta">${esc(M.themes[th]||'')}</div>
+        ${sess?`<div class="ab-meta">🕒 Day ${sess.day} · ${fmtRange(sess.start,sess.end)} · ${esc(sess.title)}${sess.hall?' · 📍 '+esc(sess.hall):''}</div>`:''}
+        <h3 class="ab-title" id="ab-h">${esc(ab.t)}</h3>
+        <div class="ab-authors">${supAuthors(ab.a)}</div>
+        ${ab.f.length?`<ul class="ab-affs">${ab.f.map(([n,x])=>`<li>${n?`<sup>${esc(n)}</sup>`:''}${esc(x)}</li>`).join('')}</ul>`:''}
+        ${ab.s.map(([l,x])=>`<p class="ab-sec">${l?`<b>${esc(l)}:</b> `:''}${esc(x)}</p>`).join('')}
+        <div class="ab-foot">From the abstract book · <a href="abstract-book.pdf#page=${ab.p}" target="_blank" rel="noopener">open page ${ab.p} of the PDF ↗</a></div>`;
+      if (!fromPosters) history.replaceState(null, '', '#abs=' + code);
+    }).catch(() => { sheetBody.innerHTML = '<div class="loading">Could not load the abstracts. Check your connection and try again.</div>'; });
+  }
+  function showPosters(themes, title, keepFilter){
+    posterCtx = {themes, title, filter: keepFilter ? (posterCtx && posterCtx.filter) || '' : ''};
+    openSheet(title + ' · posters'); sheetBack.hidden = true;
+    sheetBody.innerHTML = '<div class="loading">Loading posters…</div>';
+    loadAbs().then(() => {
+      const M = window.ABSTRACT_META || {themes:{}};
+      sheetBody.innerHTML = `<input class="pl-search" id="pl-q" type="search" placeholder="Filter by code, title or author…" value="${esc(posterCtx.filter)}" autocomplete="off"><div id="pl-list"></div>`;
+      const list = document.getElementById('pl-list'), pq = document.getElementById('pl-q');
+      const draw = () => {
+        const words = pq.value.toLowerCase().split(/\s+/).filter(Boolean); posterCtx.filter = pq.value;
+        let h = '', n = 0;
+        for (const th of themes){
+          const rows = Object.entries(ABS()).filter(([c]) => c.startsWith(th+'-P') && /-P\d/.test(c))
+            .filter(([c,ab]) => words.every(w => (c+' '+ab.t+' '+ab.a).toLowerCase().includes(w)));
+          if (!rows.length) continue;
+          n += rows.length;
+          h += `<div class="pl-group">${esc(M.themes[th]||th)} (${th}) · ${rows.length}</div>` + rows.map(([c,ab]) =>
+            `<button class="pl-item" type="button" data-abs="${esc(c)}" data-from-posters="1"><span class="code">${esc(c)}</span><span class="t">${esc(ab.t)}</span><span class="w">${esc(firstAuthor(ab.a))}</span></button>`).join('');
+        }
+        list.innerHTML = n ? h : '<div class="loading">No posters match.</div>';
+      };
+      pq.addEventListener('input', draw); draw();
+    }).catch(() => { sheetBody.innerHTML = '<div class="loading">Could not load the posters. Check your connection and try again.</div>'; });
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-abs]');
+    if (a){ e.preventDefault(); showAbstract(a.dataset.abs, !!a.dataset.fromPosters); return; }
+    const p = e.target.closest('[data-posters]');
+    if (p){ e.preventDefault(); showPosters(p.dataset.posters.split(','), p.dataset.title); return; }
+  });
+  document.getElementById('sheet-close').addEventListener('click', closeSheet);
+  sheetBack.addEventListener('click', () => posterCtx && showPosters(posterCtx.themes, posterCtx.title, true));
+  sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
 
   // ---------- state ----------
   let tab = 'now';
@@ -308,7 +443,7 @@
     q.value = ''; render(); window.scrollTo({top:0});
   }
   tabs.forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
-  q.addEventListener('input', render);
+  q.addEventListener('input', () => { if (q.value.trim()) loadAbs().then(() => { if (q.value.trim()) render(); }); render(); });
 
   function tick(){
     const {min} = dhaka();
@@ -323,6 +458,8 @@
   if (hash==='day1') tab='1'; else if (hash==='day2') tab='2';
   tabs.forEach(b=>b.setAttribute('aria-selected', String(b.dataset.tab===tab)));
   tick(); render();
+  const am = location.hash.match(/^#abs=([A-Za-z0-9-]+)$/);
+  if (am) showAbstract(am[1].toUpperCase());
 })();
 </script>
 </body>

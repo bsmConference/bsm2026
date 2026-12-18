@@ -11,7 +11,7 @@
 <style>
   :root{
     --ink:#1c2836; --text:#111; --muted:#6b6f76; --gold:#a8852a; --gold-deep:#6b4e0a;
-    --paper:#f3efe6; --card:#fff; --line:#e6dfcf; --radius:18px;
+    --paper:#f3efe6; --card:#fffdf8; --line:#ecdcae; --radius:18px;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -42,11 +42,10 @@
   a.tile:hover, a.tile:focus-visible{border-color:#d9c58f;box-shadow:0 4px 16px rgba(107,78,10,.10);transform:translateY(-1px);outline:none}
   a.tile:active{transform:translateY(0)}
   .tile.wide{grid-column:1 / -1}
-  .socials .chips{display:flex;flex-wrap:nowrap;justify-content:center;gap:6px;margin-top:auto;padding-top:4px}
-  .socials .chips a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;flex:none;
-         background:#f1eee7;border:1px solid #e6dfcf;text-decoration:none}
-  .socials .chips a:hover,.socials .chips a:focus-visible{background:#fbf3dc;border-color:#e6cf85;outline:none}
-  .socials .chips svg{width:19px;height:19px;flex:none}
+  .socials .chips{display:flex;flex-wrap:nowrap;justify-content:center;gap:18px;margin-top:2px}
+  .socials .chips a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;flex:none;text-decoration:none}
+  .socials .chips a:hover,.socials .chips a:focus-visible{background:#fbf3dc;outline:none}
+  .socials .chips svg{width:34px;height:34px;flex:none}
   .badge{width:52px;height:52px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
          background:linear-gradient(145deg,#fbf3dc,#f3e2a6);border:1px solid #e6cf85;color:#8a6510}
   .badge svg{width:26px;height:26px}
@@ -57,7 +56,7 @@
   .tile.disabled{cursor:default}
   .tile.disabled:hover{transform:none;box-shadow:none;border-color:var(--line)}
   .tile .ext{font-size:12px;color:var(--gold);font-weight:600;margin-top:auto}
-  @media (max-width:380px){ body{padding:10px 6px 20px} .wrap{padding:18px 10px 14px} .grid{gap:10px} .tile{padding:16px 11px} .badge{width:46px;height:46px} .badge svg{width:23px;height:23px} .socials .chips{gap:5px} .socials .chips a{width:31px;height:31px} .socials .chips svg{width:17px;height:17px} }
+  @media (max-width:380px){ body{padding:10px 6px 20px} .wrap{padding:18px 10px 14px} .grid{gap:10px} .tile{padding:16px 11px} .badge{width:46px;height:46px} .badge svg{width:23px;height:23px} .socials .chips svg{width:30px;height:30px} }
   @media (min-width:640px){ .wrap{max-width:760px;padding:28px 28px 22px} .grid{gap:16px} }
   @media (min-width:1000px){
     body{padding:32px 24px 40px}
@@ -66,6 +65,7 @@
     h1{font-size:46px;margin-top:22px}
     .welcome{margin-bottom:28px}
     .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .tile.abstract{grid-column:span 2}
     .tile{padding:24px 18px}
   }
   footer{margin-top:20px;padding-top:16px;border-top:1px solid #d8ccb0;text-align:center;color:#6e5e45;font-size:13px;letter-spacing:.05em;text-transform:uppercase;line-height:1.6}
@@ -87,49 +87,42 @@
     <a class="tile" href="schedule.html">
       <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4M8 2v4M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg></span>
       <h2>Conference Schedule</h2>
-      <p>Scientific sessions, speakers and timings — see what's on now</p>
+      <p>View the schedule, speakers and sessions</p>
     </a>
-
-    <a class="tile disabled" id="abstract" aria-disabled="true">
-      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M16 12h2M16 8h2M6 12h2M6 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
-      <h2>Abstract Book</h2>
-      <p>Browse scientific abstracts and presentations</p>
-      <span class="soon">Now: programme PDF</span>
-    </a>
-
-    <a class="tile" href="events.html">
-      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
-      <h2>Upcoming Events</h2>
-      <p>Workshops and trainings by BSM</p>
-    </a>
-
-    <a class="tile" href="https://forms.gle/5NPqwM2j2JQgA1vU7" target="_blank" rel="noopener">
-      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></span>
-      <h2>Join BSM Expert Panel</h2>
-      <p>Share your expertise with BSM</p>
-    </a>
-
     <a class="tile" href="https://bsm.org.bd/apply-for-membership/" target="_blank" rel="noopener">
-      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3"/><circle cx="5.5" cy="9" r="2.3"/><circle cx="18.5" cy="9" r="2.3"/><path d="M6.5 20v-1.2a5.5 5.5 0 0 1 11 0V20"/><path d="M1.5 19v-.8a4 4 0 0 1 4.8-3.9M22.5 19v-.8a4 4 0 0 0-4.8-3.9"/></svg></span>
       <h2>Be a BSM Member</h2>
       <p>Apply for BSM membership</p>
     </a>
-
+    <a class="tile wide abstract" id="abstract" href="abstract-book.pdf" target="_blank" rel="noopener">
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M16 12h2M16 8h2M6 12h2M6 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+      <h2>Abstract Book</h2>
+      <p>Browse abstracts and presentations</p>
+    </a>
+    <a class="tile" href="events.html">
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 15-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/><path d="M21 9.5c.7.7.7 4.3 0 5"/></svg></span>
+      <h2>Upcoming Events</h2>
+      <p>Workshops and training by BSM</p>
+    </a>
+    <a class="tile" href="https://forms.gle/5NPqwM2j2JQgA1vU7" target="_blank" rel="noopener">
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6.5" r="3.5"/><path d="M5.5 21v-1.5A6.5 6.5 0 0 1 12 13a6.5 6.5 0 0 1 6.5 6.5V21"/><path d="m12 15.2.8 1.7 1.8.2-1.4 1.2.4 1.8-1.6-.9-1.6.9.4-1.8-1.4-1.2 1.8-.2z" fill="currentColor" stroke-width="1"/></svg></span>
+      <h2>Join BSM Expert Panel</h2>
+      <p>Share your expertise with BSM</p>
+    </a>
     <a class="tile" href="https://www.bsm.org.bd" target="_blank" rel="noopener">
       <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
       <h2>BSM Official Website</h2>
-      <p>Discover the society and its activities</p>
+      <p>Discover more about BSM</p>
     </a>
-
     <a class="tile" href="https://www.banglajol.info/index.php/BJM" target="_blank" rel="noopener">
-      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></span>
-      <h2>BJM Journal</h2>
-      <p>Bangladesh Journal of Microbiology</p>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+      <h2>BSM Journal</h2>
+      <p>Read the latest research</p>
     </a>
-    <section class="tile socials" aria-labelledby="socials-h">
+    <section class="tile wide socials" aria-labelledby="socials-h">
       <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span>
       <h2 id="socials-h">BSM Socials</h2>
-      <p>Follow BSM online</p>
+      <p>Follow us for updates</p>
       <div class="chips">
         <a href="https://www.facebook.com/bsmfan" target="_blank" rel="noopener" aria-label="BSM on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a>
         <a href="https://www.youtube.com/@bangladeshsocietyofmicrobi4820" target="_blank" rel="noopener" aria-label="BSM on YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg></a>
@@ -138,16 +131,7 @@
     </section>
   </nav>
 
-  <footer>Bangladesh Society of Microbiologists<br>Golden Jubilee 1976–2026</footer>
+  <footer>Bangladesh Society of Microbiologists<br>Golden Jubilee, 1976–2026</footer>
 </main>
-<script>
-  // Set ABSTRACT_BOOK_URL once the abstract book is online; the tile becomes a live link.
-  const ABSTRACT_BOOK_URL = "abstract-book.pdf";
-  if (ABSTRACT_BOOK_URL) {
-    const a = document.getElementById('abstract');
-    a.href = ABSTRACT_BOOK_URL; a.target = "_blank"; a.rel = "noopener";
-    a.classList.remove('disabled'); a.removeAttribute('aria-disabled');
-  }
-</script>
 </body>
 </html>

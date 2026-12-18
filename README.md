@@ -2,7 +2,11 @@
 
 Mobile pages behind the conference QR code.
 
-- `index.html` — the portal (schedule, abstract book, membership form, BSM website, BJM). Set `ABSTRACT_BOOK_URL` at the bottom to activate the abstract-book tile.
+- `index.html` — the portal (schedule, membership, abstract book, upcoming events, expert panel, BSM website, BSM journal, socials).
+- `abstract-book.pdf` — the abstract book (compressed copy of the final eBook).
+- `abstracts.js` — every abstract as data, used by the schedule's **Abstract** buttons, the poster browser and search. Rebuild it from a new PDF with
+  `python3 tools/build_abstracts.py <abstract-book.pdf> abstracts.js` (needs `pdftotext`). Link straight to one abstract with `schedule.html#abs=PIB-PF01`.
+- `events.html` — upcoming events.
 - `schedule.html` — live schedule: what is on right now (Bangladesh time), what's next, full Day 1 / Day 2 programme with search.
 
 - **Edit the schedule:** `schedule.js` (one entry per session; rooms as published by BSM).
