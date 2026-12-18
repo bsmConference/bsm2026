@@ -65,6 +65,18 @@
   .reqs b{display:block;font-size:20px;color:var(--teal)}
   .reqs span{font-size:13.5px;color:var(--muted)}
   .small{font-size:14px;color:#333;margin:10px 0 0}
+  @media (min-width:640px){ .wrap{max-width:760px;padding:22px 28px} }
+  @media (min-width:1000px){
+    body{padding:32px 24px 40px}
+    .wrap{max-width:1180px;padding:28px 40px}
+    .brand img{height:76px} .brand .org{font-size:14px}
+    h1{font-size:40px;margin:16px 0 24px}
+    .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+    .poster{position:sticky;top:16px;border-radius:0 0 0 18px}
+    .body{padding:26px 30px}
+    .btn{max-width:360px}
+    .note{text-align:left}
+  }
   footer{margin-top:18px;padding-top:14px;border-top:1px solid #d8ccb0;text-align:center;color:#6e5e45;font-size:13px;letter-spacing:.05em;text-transform:uppercase;line-height:1.6}
   @media (max-width:380px){ body{padding:10px 6px 20px} .wrap{padding:14px 10px} .body{padding:14px 12px} }
 </style>
@@ -138,6 +150,8 @@
   <footer>Bangladesh Society of Microbiologists<br>Golden Jubilee 1976–2026</footer>
 </main>
 <script>
+  // On wide screens, open every section (there is room to show it all)
+  if (matchMedia('(min-width:1000px)').matches) document.querySelectorAll('details').forEach(d => d.open = true);
   // Copy bKash number
   document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
