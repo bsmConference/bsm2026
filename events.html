@@ -25,6 +25,8 @@
   .poster{display:block;background:#0b1a2b}
   .poster img{display:block;width:100%;height:auto}
   .body{padding:16px}
+  .more{padding:0 16px 16px}
+  .more details:first-child{margin-top:0}
   .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--teal);
        background:var(--teal-l);border-radius:8px;padding:4px 9px}
   .tag.ended{color:#7a1f1f;background:#fbeaea}
@@ -67,16 +69,27 @@
   .small{font-size:14px;color:#333;margin:10px 0 0}
   @media (min-width:640px){ .wrap{max-width:760px;padding:22px 28px} }
   @media (min-width:1000px){
-    body{padding:32px 24px 40px}
-    .wrap{max-width:1180px;padding:28px 40px}
-    .brand img{height:76px} .brand .org{font-size:14px}
-    h1{font-size:40px;margin:16px 0 24px}
-    .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-    .poster{position:sticky;top:16px;border-radius:0 0 0 18px}
-    .body{padding:26px 30px}
-    .btn{max-width:360px}
+    body{padding:24px 24px 40px}
+    .wrap{max-width:1180px;padding:22px 36px 26px}
+    .brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:-26px}
+    .brand img{height:58px} .brand .org{font-size:14px;margin:0}
+    h1{font-size:34px;margin:10px 0 18px}
+    .card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"poster body" "more more";align-items:start}
+    .poster{grid-area:poster;align-self:stretch;background:#fff;padding:20px 0 20px 20px}
+    .poster img{border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+    .body{grid-area:body;padding:22px 28px 20px}
+    .body h2{font-size:30px}
+    .btn{max-width:340px}
     .note{text-align:left}
+    .more{grid-area:more;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;padding:4px 28px 24px 20px;border-top:1px solid var(--line);margin-top:4px}
+    .more details{border-top:0;margin-top:0;padding-top:16px}
+    .more summary{pointer-events:none;font-size:18px}
+    .more details summary::after,.more details[open] summary::after{content:none}
+    .sess ol.sessions{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+    .sess ol.sessions li{border:1px solid #f0ebe0;border-radius:12px;padding:10px 12px;background:#fcfbf8}
+    .laptop .reqs{grid-template-columns:1fr 1fr}
   }
+
   footer{margin-top:18px;padding-top:14px;border-top:1px solid #d8ccb0;text-align:center;color:#6e5e45;font-size:13px;letter-spacing:.05em;text-transform:uppercase;line-height:1.6}
   @media (max-width:380px){ body{padding:10px 6px 20px} .wrap{padding:14px 10px} .body{padding:14px 12px} }
 </style>
@@ -122,8 +135,10 @@
           <p>Add the transfer charge. Enter your transaction ID to submit the form.</p>
         </div>
       </details>
+    </div>
 
-      <details>
+    <div class="more">
+      <details class="sess">
         <summary>Workshop sessions</summary>
         <ol class="sessions">
           <li><div><b>Linux Command-Line Primer for Sequencing Data</b><span>Navigate folders, manage files, count lines and search with grep</span></div></li>
@@ -135,7 +150,7 @@
         </ol>
       </details>
 
-      <details>
+      <details class="laptop">
         <summary>Laptop requirements</summary>
         <p class="small">Install Linux before the workshop. We recommend native Linux, but Windows Subsystem for Linux (WSL) may also work.</p>
         <div class="reqs">
